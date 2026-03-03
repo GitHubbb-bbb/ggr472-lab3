@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GGR472 Lab 3 | Toronto Campus Map</title>
+
+    <!-- Mapbox GL JS -->
+    <script src='https://api.mapbox.com/mapbox-gl-js/v3.18.1/mapbox-gl.js'></script>
+    <link href='https://api.mapbox.com/mapbox-gl-js/v3.18.1/mapbox-gl.css' rel='stylesheet' />
+
+    <!-- Bootstrap for styling buttons and checkboxes -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- MAP CONTAINER: this div becomes the full-screen map -->
+    <div id="map"></div>
+
+    <!-- CONTROL PANEL: floats on the map, contains all HTML interactive elements -->
+    <div class="control-panel">
+        <h4>Toronto Campus Map</h4>
+
+        <!-- BUTTON: flies map back to full extent -->
+        <button id="returnbutton" class="btn btn-primary btn-sm mb-2">
+            Return to Full Extent
+        </button>
+
+        <!-- CHECKBOX: show or hide the buildings layer -->
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="layercheck" checked>
+            <label class="form-check-label" for="layercheck">Show Buildings</label>
+        </div>
+
+        <!-- CHECKBOX: show or hide the legend -->
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="legendcheck" checked>
+            <label class="form-check-label" for="legendcheck">Show Legend</label>
+        </div>
+
+        <!-- DROPDOWN: filter buildings by type -->
+        <div class="mt-2">
+            <label class="form-label" for="typefilter">Filter by Building Type:</label>
+            <select id="typefilter" class="form-select form-select-sm">
+                <option value="All" selected>Show All</option>
+                <option value="Library">Library</option>
+                <option value="Classroom">Classroom</option>
+                <option value="Engineering">Engineering</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- LEGEND: contents will be built dynamically by JavaScript -->
+    <div id="legend" class="legend">
+        <h5>Building Type</h5>
+        <!-- JavaScript will inject colour rows here -->
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
